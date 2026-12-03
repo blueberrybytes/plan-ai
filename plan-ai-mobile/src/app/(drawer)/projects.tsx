@@ -2,13 +2,18 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { View, StyleSheet, FlatList, TouchableOpacity, RefreshControl, Platform } from 'react-native';
 import { Text, useTheme, Card, Avatar, ActivityIndicator, IconButton, FAB } from 'react-native-paper';
 import { router, useFocusEffect } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ScreenHeader } from '../../components/ScreenHeader';
+import { NewProjectDialog } from '../../components/NewProjectDialog';
+import { SectionHint } from '../../components/SectionHint';
 import { Project } from '../../services/planAiApi';
 import { AuthContext } from '../../context/AuthContext';
 
 export default function ProjectsScreen() {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const { user, api, activeWorkspaceId } = React.useContext(AuthContext);
+  const [creating, setCreating] = useState(false);
   
   const [projects, setProjects] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -45,7 +50,7 @@ export default function ProjectsScreen() {
         No projects yet
       </Text>
       <Text variant="bodyMedium" style={{ color: theme.colors.onSurfaceVariant, textAlign: 'center', paddingHorizontal: 32 }}>
-        Create a project to organize your tasks, docs, and recordings.
+        Create a project to group your recorded meetings, tasks and docs.
       </Text>
     </View>
   );
@@ -86,11 +91,37 @@ export default function ProjectsScreen() {
           data={projects}
           keyExtractor={(item) => item.id}
           renderItem={renderItem}
-          contentContainerStyle={projects.length === 0 ? styles.emptyListContent : styles.listContent}
+          contentContainerStyle={
+            projects.length === 0
+              ? styles.emptyListContent
+              : [styles.listContent, { paddingBottom: 96 + insets.bottom }]
+          }
           ListEmptyComponent={renderEmptyState}
           refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={theme.colors.primary} />}
         />
       )}
+
+      <SectionHint
+        section="projects"
+        style={[styles.hint, { bottom: 92 + insets.bottom }]}
+      />
+
+      <FAB
+        icon="briefcase-plus-outline"
+        label="New project"
+        style={[styles.fab, { backgroundColor: theme.colors.primary, bottom: 20 + insets.bottom }]}
+        color={theme.colors.onPrimary}
+        onPress={() => setCreating(true)}
+      />
+
+      <NewProjectDialog
+        visible={creating}
+        onDismiss={() => setCreating(false)}
+        onCreated={() => {
+          setCreating(false);
+          fetchProjects(true);
+        }}
+      />
     </View>
   );
 }
@@ -116,6 +147,16 @@ const styles = StyleSheet.create({
   card: {
     marginBottom: 16,
     borderRadius: 16,
+  },
+  fab: {
+    position: 'absolute',
+    right: 16,
+    borderRadius: 16,
+  },
+  hint: {
+    position: 'absolute',
+    left: 16,
+    right: 16,
   },
   emptyStateContainer: {
     flex: 1,

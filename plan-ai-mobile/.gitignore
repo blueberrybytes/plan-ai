@@ -41,7 +41,12 @@ app-example
 
 # Environment variables
 .env.*
-.gitnexus
+
+# Local EAS build output (eas build --local)
+build-*.aab
+build-*.apk
+build-*.ipa
+/build-*/
 
 # Firebase configs (DO NOT COMMIT)
 google-services.json

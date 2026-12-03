@@ -237,6 +237,23 @@ export default function MermaidViewer({ code }: { code: string }) {
           cacheEnabled={false}
           incognito
           scrollEnabled={false}
+          // Each diagram loads the 3.5 MB library in its own WebView. If the
+          // system kills that process for memory, show the source instead of
+          // a blank box, and report it: a document closing on its own on
+          // Android (test report of 2 December 2026) may come from here.
+          onRenderProcessGone={(e) => {
+            reportMessage("Mermaid WebView process gone", "mermaid", {
+              op: "render_process_gone",
+              didCrash: e.nativeEvent.didCrash,
+            });
+            setHasError(true);
+          }}
+          onContentProcessDidTerminate={() => {
+            reportMessage("Mermaid WebView process gone", "mermaid", {
+              op: "content_process_terminated",
+            });
+            setHasError(true);
+          }}
         />
       ) : (
         <View style={{ height: 200 }} />

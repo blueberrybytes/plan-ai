@@ -16,6 +16,8 @@ export type ErrorFeature =
   | "links"
   | "mermaid"
   | "daily_report"
+  | "documents"
+  | "projects"
   | "api";
 
 type Extra = Record<string, string | number | boolean | null | undefined>;

@@ -18,6 +18,7 @@ import { useFocusEffect, useRouter, type Href } from "expo-router";
 import { useAuth } from "../../context/AuthContext";
 import { ScreenHeader } from "../../components/ScreenHeader";
 import { WorkspaceSelector } from "../../components/WorkspaceSelector";
+import { SectionHint } from "../../components/SectionHint";
 import type { Note, NoteScope } from "../../services/planAiApi";
 import {
   byListOrder,
@@ -358,6 +359,11 @@ export default function NotesScreen() {
         }
       />
 
+      <SectionHint
+        section="workspace"
+        style={[styles.hint, { bottom: 92 + insets.bottom }]}
+      />
+
       <FAB
         icon="note-plus-outline"
         label="New note"
@@ -388,4 +394,5 @@ const styles = StyleSheet.create({
   row: { borderRadius: 12, marginBottom: 8 },
   rowIcons: { flexDirection: "row", alignItems: "center", gap: 6 },
   fab: { position: "absolute", right: 16, borderRadius: 16 },
+  hint: { position: "absolute", left: 16, right: 16 },
 });

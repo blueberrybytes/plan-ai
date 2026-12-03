@@ -11,6 +11,7 @@ import { Text, Button } from "react-native-paper";
 
 import { AppThemeProvider, useAppTheme } from "../context/ThemeContext";
 import { AuthProvider } from "../context/AuthContext";
+import { KeyboardResize } from "../components/KeyboardResize";
 
 import * as Sentry from "@sentry/react-native";
 import { initLoggerSink } from "../utils/loggerSink";
@@ -83,26 +84,29 @@ function InnerLayout() {
 
   return (
     <NavigationThemeProvider value={navigationTheme}>
-      <PaperProvider theme={theme}>
-        <AuthProvider>
-          <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-            <Stack.Screen
-              name="(onboarding)"
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen name="(pending)" options={{ headerShown: false }} />
-            <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
-            <Stack.Screen name="profile" options={{ headerShown: false }} />
-            <Stack.Screen name="record" options={{ headerShown: false }} />
-            <Stack.Screen
-              name="doc/[id]"
-              options={{ presentation: "modal", headerShown: false }}
-            />
-            <Stack.Screen name="task/[id]" options={{ headerShown: false }} />
-          </Stack>
-        </AuthProvider>
-      </PaperProvider>
+      {/* Outside PaperProvider so Paper's dialogs move above the keyboard too. */}
+      <KeyboardResize backgroundColor={theme.colors.background}>
+        <PaperProvider theme={theme}>
+          <AuthProvider>
+            <Stack screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+              <Stack.Screen
+                name="(onboarding)"
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen name="(pending)" options={{ headerShown: false }} />
+              <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
+              <Stack.Screen name="profile" options={{ headerShown: false }} />
+              <Stack.Screen name="record" options={{ headerShown: false }} />
+              <Stack.Screen
+                name="doc/[id]"
+                options={{ presentation: "modal", headerShown: false }}
+              />
+              <Stack.Screen name="task/[id]" options={{ headerShown: false }} />
+            </Stack>
+          </AuthProvider>
+        </PaperProvider>
+      </KeyboardResize>
     </NavigationThemeProvider>
   );
 }

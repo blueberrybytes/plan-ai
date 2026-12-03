@@ -9,6 +9,7 @@ import {
   Animated,
   AppState,
   Alert,
+  Keyboard,
 } from "react-native";
 import {
   Text,
@@ -27,6 +28,7 @@ import AssistantMessage from "../../components/AssistantMessage";
 import { planAiApi } from "../../context/AuthContext";
 import type { Project } from "../../services/planAiApi";
 import { ScreenHeader } from "../../components/ScreenHeader";
+import { SectionHint } from "../../components/SectionHint";
 import * as Clipboard from "expo-clipboard";
 import {
   setAudioModeAsync,
@@ -69,6 +71,16 @@ export default function AssistantScreen() {
   useEffect(() => {
     scrollViewRef.current?.scrollToEnd({ animated: true });
   }, [messages.length]);
+
+  // The chat gets shorter when the keyboard opens. Keep the latest message in
+  // view above the field instead of leaving it under the keyboard.
+  useEffect(() => {
+    const sub = Keyboard.addListener(
+      Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow",
+      () => setTimeout(() => scrollViewRef.current?.scrollToEnd({ animated: true }), 50),
+    );
+    return () => sub.remove();
+  }, []);
 
   // Plain text of a message = its text parts joined (for the copy button).
   const messageText = (m: AssistantUIMessage): string =>
@@ -457,6 +469,8 @@ export default function AssistantScreen() {
         )}
       </ScrollView>
 
+      <SectionHint section="assistant" style={styles.hint} />
+
       <View
         style={[
           styles.composer,
@@ -550,6 +564,10 @@ const styles = StyleSheet.create({
     maxWidth: "80%",
     padding: 12,
     borderRadius: 16,
+  },
+  hint: {
+    marginHorizontal: 16,
+    marginBottom: 8,
   },
   composer: {
     paddingHorizontal: 18,

@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import {
   View,
+  ScrollView,
   StyleSheet,
   Animated,
   Alert,
@@ -314,8 +315,11 @@ export default function VoiceSetupScreen() {
   };
 
   return (
-    <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+    // Scrolls so the buttons stay reachable on a small phone: on a 720x1280
+    // screen "Start Recording" was below the bottom edge.
+    <ScrollView
+      style={{ flex: 1, backgroundColor: theme.colors.background }}
+      contentContainerStyle={styles.container}
     >
       <View
         style={{ flexDirection: "row", alignItems: "center", marginBottom: 16 }}
@@ -467,13 +471,13 @@ export default function VoiceSetupScreen() {
           </View>
         )}
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flexGrow: 1,
     padding: 32,
     justifyContent: "center",
   },
