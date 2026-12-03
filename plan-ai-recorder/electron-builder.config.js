@@ -76,7 +76,7 @@ module.exports = {
       channel: isHouseGroup ? "housegroup" : "latest",
     },
   ],
-  buildVersion: "183",
+  buildVersion: "185",
   protocols: [
     {
       name: productName,
