@@ -16,7 +16,7 @@
     "dev:recorder": "cd recorder && yarn dev",
     "package:recorder": "cd recorder && yarn package",
     "ngrok": "ngrok http --url=lemn.ngrok.dev 3000",
-    "dev": "concurrently --kill-others-on-fail --prefix-colors \"bgBlue.bold,bgGreen.bold,bgMagenta.bold\" --prefix \"[{name}]\" --names \"frontend,backend,mcp\" \"cd frontend && yarn start\" \"cd backend && yarn dev\" \"npx -y gitnexus@latest serve --port 8000\"",
+    "dev": "concurrently --kill-others-on-fail --prefix-colors \"bgBlue.bold,bgGreen.bold\" --prefix \"[{name}]\" --names \"frontend,backend\" \"cd frontend && yarn start\" \"cd backend && yarn dev\"",
     "kill-ports": "echo 'Killing ports 3000, 8080...' && lsof -ti:3000 | xargs -r kill -9 && lsof -ti:8080 | xargs -r kill -9 && echo 'All ports killed successfully!'",
     "lint": "yarn lint:backend && yarn lint:frontend",
     "lint:backend": "yarn --cwd backend lint",

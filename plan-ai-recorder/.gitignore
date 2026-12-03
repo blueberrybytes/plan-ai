@@ -24,7 +24,6 @@ build/*.provisionprofile/*.certSigningRequest
 
 # TypeScript build info caching
 *.tsbuildinfo
-.gitnexus
 
 # Compiled native macOS binaries — rebuilt from the .swift sources by
 # scripts/prebuild-native.js on every build. Never commit them.

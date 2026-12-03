@@ -8,7 +8,6 @@ This repository is a monorepo consisting of three core frontend applications tha
 
 ## 1. Golden Rules
 - **NEVER AUTO COMMIT**: Do not automatically commit code changes. Implement the changes, verify they compile/work, and then ask the user if they would like to commit.
-- **GitNexus First**: This monorepo utilizes `gitnexus` for semantic code intelligence. Always use `gitnexus_impact` before modifying shared functions, and `gitnexus_query` to understand execution flows.
 - **BYOK Architecture**: All AI processing (OpenRouter, Deepgram, etc.) relies on a "Bring Your Own Key" (BYOK) architecture. API Keys are stored per `Workspace`, not globally. Always verify that the `activeWorkspace` has valid keys configured before executing AI logic.
 
 ## 2. Project Structure & Tech Stack

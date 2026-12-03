@@ -7,12 +7,6 @@ build
 out
 plan-ai-recorder/release
 .DS_Store
-# GitNexus — ignore binary index but version-control the group definition
-.gitnexus/parsedfile-cache
-.gitnexus/parsedfile-store
-.gitnexus/*.db
-.gitnexus/*.db-shm
-.gitnexus/*.db-wal
 .claude
 repomix_output
 __pycache__
